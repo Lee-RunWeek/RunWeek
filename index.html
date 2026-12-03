@@ -11,7 +11,7 @@
 .app{max-width:620px;margin:0 auto;min-height:100vh;background:#f6f7f8;padding-bottom:22px}.top{padding:12px 14px 9px;background:#f6f7f8}
 .brandrow{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.brand{font-size:21px;font-weight:780;letter-spacing:-.7px}.brand span{color:#46a58d}.sub{font-size:11px;color:var(--muted);margin-top:2px}.avatar{width:32px;height:32px;border-radius:50%;background:#e5f0ee;display:grid;place-items:center;font-size:16px}
 .weeknav{display:flex;align-items:center;justify-content:space-between;gap:8px}.navbtn{border:1px solid #e4e8eb;background:#fff;border-radius:10px;width:34px;height:32px;font-size:19px;color:#52616c}.weektitle{font-weight:740;font-size:15px;text-align:center}.weeknum{font-size:9px;background:#26333c;color:white;padding:4px 7px;border-radius:20px;margin-left:4px;white-space:nowrap}
-.viewbar{display:flex;gap:6px;padding:0 14px 9px}.viewbtn{border:1px solid #e0e6e9;background:#fff;color:#66727b;border-radius:9px;padding:7px 12px;font-size:11px;font-weight:700}.viewbtn.active{background:#263b43;color:white;border-color:#263b43}
+.viewbar{display:flex;gap:6px;padding:0 14px 9px}.viewbtn{border:1px solid #e0e6e9;background:#fff;color:#66727b;border-radius:9px;padding:7px 12px;font-size:11px;font-weight:700}.viewbtn.active{background:#263b43;color:white;border-color:#263b43}.viewbar #backupBtn{margin-left:auto;color:#237b68;border-color:#cfe4dd}.viewbar #restoreBtn{color:#52616c}
 .summary{margin:0 14px 9px;background:#fff;border:1px solid var(--line);border-radius:13px;padding:10px 12px;box-shadow:var(--shadow);display:flex;justify-content:space-between;align-items:center;gap:8px}.sumlabel{font-size:10px;color:var(--muted);margin-bottom:2px}.sumvalue{font-size:21px;font-weight:790}.sumvalue small{font-size:11px;font-weight:500;color:var(--muted)}.sumright{text-align:right;font-size:10px;color:var(--muted);line-height:1.45}.sumright strong{font-size:11px;color:var(--ink)}.sumright span{display:block}
 .days{padding:0 10px}.day{background:#fff;border:1px solid var(--line);border-radius:12px;margin:5px 3px;overflow:hidden;box-shadow:var(--shadow)}.day.work{background:var(--red);border-color:#efd5d3}.dayhead{display:flex;align-items:center;gap:9px;padding:6px 9px 0}.datebox{width:36px;flex:none;text-align:center}.dow{font-size:9px;font-weight:780;letter-spacing:.6px;color:#66727b}.date{font-size:18px;font-weight:760;margin-top:0}.month{font-size:8px;color:var(--muted);margin-top:-1px}.daymain{min-width:0;flex:1}.daylabel{display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:740}.worktag{font-size:8px;text-transform:uppercase;color:#a34e4e;background:#f5dada;border-radius:20px;padding:4px 7px;white-space:nowrap}
 .sessions{padding:0 8px 3px 54px}.session{position:relative;display:flex;align-items:center;gap:6px;background:#fbfcfc;border:1px solid #edf0f2;border-radius:9px;padding:6px 7px;margin:4px 0;min-height:37px}.session:before{content:"";position:absolute;left:0;top:5px;bottom:5px;width:3px;border-radius:0 4px 4px 0;background:var(--c)}.sicon{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--c);font-size:12px;flex:none}.stext{min-width:0;flex:1}.stitle{font-size:10px;font-weight:760;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.smeta{font-size:9px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.km{font-size:10px;font-weight:760;white-space:nowrap}.donebtn{border:1px solid #d8e7df;background:#f1f8f4;color:#36815f;border-radius:7px;padding:4px 6px;font-size:9px;font-weight:750;white-space:nowrap}.session.completed{opacity:.72}.session.completed .stitle{text-decoration:line-through}.session.completed .donebtn{background:#23845e;color:white;border-color:#23845e}.del{border:0;background:transparent;color:#a3abb1;font-size:16px;padding:1px 2px}.addrow{padding:0 8px 4px 54px;margin-top:-2px}.addbtn{border:1px dashed #cbd3d8;background:rgba(255,255,255,.65);color:#77828a;border-radius:8px;padding:5px 9px;font-size:10px;font-weight:650}.addbtn b{font-size:14px;margin-right:4px;font-weight:400}
@@ -21,7 +21,7 @@
 </style></head><body><div class="app">
 <header class="top"><div class="brandrow"><div><div class="brand">Run<span>Week</span></div><div class="sub">Your training, one week at a time</div></div><div class="avatar">🏃</div></div>
 <div class="weeknav"><button class="navbtn" id="prev">‹</button><div class="weektitle" id="weekTitle"></div><button class="navbtn" id="next">›</button></div></header>
-<nav class="viewbar"><button class="viewbtn active" id="weekView">Week</button><button class="viewbtn" id="monthView">Month</button></nav>
+<nav class="viewbar"><button class="viewbtn active" id="weekView">Week</button><button class="viewbtn" id="monthView">Month</button><button class="viewbtn" id="backupBtn">Backup JSON</button><button class="viewbtn" id="restoreBtn">Restore</button><input id="restoreFile" type="file" accept=".json,application/json" hidden></nav>
 <section class="summary"><div><div class="sumlabel" id="sumLabel">WEEKLY DISTANCE</div><div class="sumvalue"><span id="total">0</span> <small>km</small></div></div><div class="sumright"><strong id="runCount">0 sessions</strong><span id="workCount">0 workdays</span><span id="completedTotal">0 km completed</span></div></section>
 <section class="monthpanel" id="monthPanel" hidden><div class="monthhead"><strong id="monthTitle"></strong><div class="monthmove"><button id="monthPrev">‹</button><button id="monthNext">›</button></div></div><div class="monthgrid" id="monthGrid"></div><div class="legend"><span><i></i> Working shift</span><span><i class="runlegend"></i> Training planned</span></div></section>
 <main class="days" id="days"></main><div class="footer">RunWeek · Training diary</div></div>
@@ -39,7 +39,55 @@ function monday(d){let x=new Date(d);x.setHours(12,0,0,0);x.setDate(x.getDate()-
 function key(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 function fromKey(k){let [y,m,d]=k.split("-").map(Number);return new Date(y,m-1,d,12)}
 function load(){try{return JSON.parse(localStorage.getItem("runweek-data")||"{}")}catch(e){return {}}}
+
 function persist(){localStorage.setItem("runweek-data",JSON.stringify(entries))}
+function backupTimestamp(){
+  const d=new Date(),pad=n=>String(n).padStart(2,"0");
+  return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())+"_"+pad(d.getHours())+"-"+pad(d.getMinutes());
+}
+function downloadBackup(){
+  const backup={app:"RunWeek",formatVersion:1,exportedAt:new Date().toISOString(),data:entries};
+  const blob=new Blob([JSON.stringify(backup,null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url;a.download="RunWeek-backup-"+backupTimestamp()+".json";
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+function validBackupData(data){
+  if(!data||typeof data!=="object"||Array.isArray(data))return false;
+  const datePattern=/^\d{4}-\d{2}-\d{2}$/;
+  return Object.entries(data).every(([date,value])=>{
+    if(!datePattern.test(date)||!value||typeof value!=="object"||Array.isArray(value)||!Array.isArray(value.sessions))return false;
+    const [y,m,d]=date.split("-").map(Number),check=new Date(y,m-1,d);
+    if(check.getFullYear()!==y||check.getMonth()!==m-1||check.getDate()!==d)return false;
+    return value.sessions.every(s=>s&&typeof s==="object"&&!Array.isArray(s)&&typeof s.type==="string");
+  });
+}
+function restoreBackupFile(file){
+  const reader=new FileReader();
+  reader.onload=()=>{
+    try{
+      const backup=JSON.parse(String(reader.result||""));
+      if(!backup||backup.app!=="RunWeek"||backup.formatVersion!==1||!validBackupData(backup.data)){
+        alert("That file doesn't look like a valid RunWeek backup. Your current training data has not been changed.");
+        return;
+      }
+      const when=backup.exportedAt?new Date(backup.exportedAt):null;
+      const dateText=when&&!Number.isNaN(when.getTime())?when.toLocaleString():"date unknown";
+      if(!confirm("Restore the RunWeek backup from "+dateText+"? This will replace the training data currently in this app. A safety backup of the current data will download first."))return;
+      downloadBackup();
+      entries=backup.data;
+      persist();
+      renderWeek();
+      alert("RunWeek backup restored. Your calendar has been updated.");
+    }catch(e){
+      alert("RunWeek couldn't read that JSON file. Your current training data has not been changed.");
+    }
+  };
+  reader.onerror=()=>alert("RunWeek couldn't open that file. Your current training data has not been changed.");
+  reader.readAsText(file);
+}
+
 function fmt(d,o){return d.toLocaleDateString("en-GB",o)}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function weekNo(d){let a=new Date(d.getFullYear(),0,1);return Math.ceil((((d-a)/86400000)+a.getDay()+1)/7)}
@@ -58,6 +106,13 @@ $("close").onclick=()=>$("modal").classList.remove("show");$("modal").addEventLi
 $("prev").onclick=()=>{weekStart.setDate(weekStart.getDate()-7);monthCursor=new Date(weekStart.getFullYear(),weekStart.getMonth(),1);setView(view)};
 $("next").onclick=()=>{weekStart.setDate(weekStart.getDate()+7);monthCursor=new Date(weekStart.getFullYear(),weekStart.getMonth(),1);setView(view)};
 $("weekView").onclick=()=>setView("week");$("monthView").onclick=()=>setView("month");
+$("backupBtn").onclick=()=>downloadBackup();
+$("restoreBtn").onclick=()=>$("restoreFile").click();
+$("restoreFile").addEventListener("change",e=>{
+  const file=e.target.files&&e.target.files[0];
+  if(file)restoreBackupFile(file);
+  e.target.value="";
+});
 $("monthPrev").onclick=()=>{monthCursor.setMonth(monthCursor.getMonth()-1);renderMonth();let first=new Date(monthCursor.getFullYear(),monthCursor.getMonth(),1,12),last=new Date(monthCursor.getFullYear(),monthCursor.getMonth()+1,0,12);renderSummary(Array.from({length:last.getDate()},(_,i)=>new Date(first.getFullYear(),first.getMonth(),i+1,12)),"MONTHLY DISTANCE")};
 $("monthNext").onclick=()=>{monthCursor.setMonth(monthCursor.getMonth()+1);renderMonth();let first=new Date(monthCursor.getFullYear(),monthCursor.getMonth(),1,12),last=new Date(monthCursor.getFullYear(),monthCursor.getMonth()+1,0,12);renderSummary(Array.from({length:last.getDate()},(_,i)=>new Date(first.getFullYear(),first.getMonth(),i+1,12)),"MONTHLY DISTANCE")};
 renderWeek();if("serviceWorker"in navigator){addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(()=>{}))}
