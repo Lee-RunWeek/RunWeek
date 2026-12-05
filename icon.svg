@@ -1,1 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#263b43"/><circle cx="256" cy="256" r="174" fill="#e7f4ef"/><path d="M142 292c47-3 73-35 100-88 13-25 25-37 46-37 22 0 37 16 37 37 0 13-7 25-17 33l-42 31 66 8c27 3 46 25 46 51 0 28-22 50-50 50H186c-36 0-65-29-65-65 0-10 8-19 21-20z" fill="#278b69"/><path d="M173 353h168" stroke="#263b43" stroke-width="18" stroke-linecap="round"/><circle cx="321" cy="157" r="23" fill="#e39a26"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" rx="112" fill="#202a33"/>
+<circle cx="256" cy="256" r="190" fill="none" stroke="#48a58e" stroke-width="12" opacity=".9"/>
+<circle cx="302" cy="111" r="31" fill="#48a58e"/>
+<path d="M240 164c-24 0-43 19-43 43 0 19 12 35 29 41l-28 54-83 25c-20 6-31 27-25 47 6 20 27 31 47 25l97-30c12-4 22-12 28-23l31-59 47 37-35 55c-12 18-7 42 11 54 18 12 42 7 54-11l55-86c12-18 8-42-9-55l-82-64c-9-7-20-10-31-9l-36 4 17-32c8-15 3-34-12-42-5-3-11-4-17-4z" fill="#fff"/>
+<path d="M165 389h190" stroke="#48a58e" stroke-width="18" stroke-linecap="round"/>
+</svg>
